@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "id": "migration-1",
+  "title": "The Migration Deadline",
+  "settings": {
+    "date": "2026-11-12",
+    "industry": "clinic administration",
+    "region": "Lyon, France",
+    "organization": "Clair Matin clinic network",
+    "role": "project manager",
+    "goal": "PMP-style migration change control",
+    "difficulty": "advanced",
+    "coaching": "on request"
+  },
+  "brief": {
+    "trigger": "The scheduling system retires Friday. A second site asks to join the Thursday cutover.",
+    "stakes": "A dropped cancellation could trigger an incorrect appointment reminder.",
+    "mandate": "Commit the remaining engineering shift and present a go or hold recommendation.",
+    "limit": "Sponsor Zoé owns scope changes and signs go-live. You control sequencing.",
+    "resource": "Eight engineer-hours. No overtime. Slots expire together. If idle, cutover waits for sponsor review.",
+    "output": "Change note covering baseline, dependency, risk owner, acceptance and fallback.",
+    "initial": "E1"
+  },
+  "people": {
+    "zoe": {
+      "job": "Zoé, sponsor",
+      "interest": "A second migration weekend is expensive.",
+      "knows": [
+        "E1",
+        "E4",
+        "E5"
+      ],
+      "outside": "event order",
+      "ref": "ali"
+    },
+    "ali": {
+      "job": "Ali, migration lead",
+      "interest": "Row counts passed. I need a specific acceptance test.",
+      "knows": [
+        "E2",
+        "E3",
+        "E6"
+      ],
+      "outside": "business sign-off",
+      "ref": "zoe"
+    },
+    "eva": {
+      "job": "Eva, scheduling manager",
+      "interest": "My desk can support one manual queue.",
+      "knows": [
+        "E2",
+        "E4",
+        "E5"
+      ],
+      "outside": "code changes",
+      "ref": "ali"
+    }
+  },
+  "records": {
+    "E1": {
+      "title": "Change request",
+      "date": "2026-11-12",
+      "issuer": "Zoé",
+      "status": "pending",
+      "topics": [
+        "brief",
+        "scope"
+      ],
+      "text": "Site A booked for tonight. Site B wants the same slot. Read-only legacy access ends Friday at 18:00."
+    },
+    "E2": {
+      "title": "Dry run",
+      "date": "2026-11-11",
+      "issuer": "Eva",
+      "status": "reconciliation",
+      "topics": [
+        "counts",
+        "sample",
+        "quality"
+      ],
+      "text": "A has 100 appointment IDs on both sides. Source 88 active and 12 cancelled. Target 92 active and 8 cancelled. Four cancelled IDs are active on target. B has no dry run."
+    },
+    "E3": {
+      "title": "Event trace",
+      "date": "2026-11-11",
+      "issuer": "Ali",
+      "status": "trace",
+      "topics": [
+        "log",
+        "lineage",
+        "order"
+      ],
+      "text": "For all four mismatches a nightly import overwrote a newer cancellation. Replay ordered by event time available for A only."
+    },
+    "E4": {
+      "title": "Release criteria",
+      "date": "2026-11-01",
+      "issuer": "Zoé",
+      "status": "fictional internal policy",
+      "topics": [
+        "acceptance",
+        "signoff",
+        "rollback"
+      ],
+      "text": "Zero known status mismatches, tested restoration and scheduling owner acceptance per site. Sponsor signs changes and launch. Reminders remain off until signature."
+    },
+    "E5": {
+      "title": "Continuity note",
+      "date": "2026-11-12",
+      "issuer": "Eva",
+      "status": "approved",
+      "topics": [
+        "fallback",
+        "manual",
+        "continuity"
+      ],
+      "text": "Before legacy retirement an approved offline register for A can be prepared instead of launching. B remains on a separate supported system. No extension is confirmed."
+    },
+    "E6": {
+      "title": "Effort sheet",
+      "date": "2026-11-12",
+      "issuer": "Ali",
+      "status": "estimate",
+      "topics": [
+        "effort",
+        "hours",
+        "dependencies"
+      ],
+      "text": "A replay 5h then reconciliation and restore test 3h. Offline A register 4h. B discovery 4h. B migration still needs a later shift. No partial task delivers value."
+    }
+  },
+  "model": {
+    "cause": "Late overwrite changes status without changing ID count. B is untested.",
+    "rivals": [
+      "Missing IDs contradicted by the paired sample.",
+      "Equal totals cannot establish semantic accuracy."
+    ],
+    "unknown": [
+      "Cost of a second weekend",
+      "Any extension approval"
+    ],
+    "facts": {
+      "sourceActive": 88,
+      "cancelled": 12,
+      "targetActive": 92,
+      "targetCancelled": 8,
+      "hours": 8,
+      "replay": 5,
+      "test": 3,
+      "register": 4,
+      "discovery": 4
+    },
+    "paths": {
+      "Status drift": [
+        "E2",
+        "E3"
+      ],
+      "Decision gates": [
+        "E4",
+        "E5"
+      ],
+      "Feasible sequence": [
+        "E1",
+        "E6"
+      ]
+    }
+  },
+  "decision": {
+    "action": "Book one feasible plan. Replay plus test or replay only, continuity register with or without B discovery, or B discovery alone. Reject overrun and test without replay.",
+    "default": "No work. No go-live. Escalate continuity gap.",
+    "effects": [
+      "A replay and restore test consume 8h. A matches 88/12 and restore passes. Eva can sign on explicit request. B unchanged.",
+      "5h used. A replayed without acceptance tests. No launch.",
+      "4h secures the A register. B unchanged.",
+      "8h secures A register and scopes B. Neither goes live.",
+      "4h scopes B only. A needs emergency continuity escalation."
+    ],
+    "settlement": "Only tested A with explicit Eva acceptance and requested sponsor sign-off can launch. In that case Zoé signs after defense. Otherwise hold reminders and report whether continuity was secured. B cannot launch today.",
+    "options": [
+      "test",
+      "replay",
+      "register",
+      "both",
+      "discovery"
+    ]
+  },
+  "learning": {
+    "approaches": [
+      "Rehearse and test A, defer B pending a change decision.",
+      "Secure A continuity and scope B with a rebaseline request."
+    ],
+    "anchors": [
+      "Explain why matching totals hide status drift using events.",
+      "Choose a feasible sequence and avoid authorizing a launch.",
+      "State scope, dependency, acceptance evidence, risk owner and fallback even if the preferred path fails.",
+      "Address pressure and the actual remaining continuity risk."
+    ],
+    "challenges": [
+      {
+        "who": "zoe",
+        "ask": "Why should I accept another weekend if the totals match?"
+      },
+      {
+        "who": "eva",
+        "ask": "If sign-off is missing at retirement, what exactly does my desk use?"
+      }
+    ]
+  },
+  "rule": {
+    "mode": "internal",
+    "reason": "The decision is governed by the fictional organization’s own mandate. No external legal conclusion is assessed.",
+    "source": "E4"
+  }
+}

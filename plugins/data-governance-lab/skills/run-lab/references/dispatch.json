@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "title": "Last Dispatch",
+  "id": "dispatch-1",
+  "settings": {
+    "date": "2026-10-15", "industry": "industrial spares", "region": "Lille, France",
+    "organization": "Nord Relais, independent repair cooperative",
+    "role": "dispatch data steward", "goal": "triage a traceability incident",
+    "difficulty": "intermediate", "coaching": "on request"
+  },
+  "brief": {
+    "trigger": "At 15:00 the Antwerp truck is loading. Four priority kits serve workshops with stalled repairs.",
+    "stakes": "Miss today's truck and those workshops wait until tomorrow. A wrong kit can tie up a repair bay for another day.",
+    "mandate": "Assign the one inspection slot by 15:20. Recommend a load list to Inès for the 16:00 departure.",
+    "limit": "Only Inès signs release at 16:00 after your defense. Only platform lead Bas can change the export after departure.",
+    "resource": "One bench for up to eight held kits. Booking defers returns. No booking means no checks. Unchecked holds stay overnight.",
+    "output": "Short shift handover to Inès with disposition, rationale and a repeat prevention check.",
+    "initial": "D1"
+  },
+  "people": {
+    "ines": {"job":"Inès, depot manager", "interest":"I promised the workshops an answer before the truck leaves.", "knows":["D1","D4","D5"], "outside":"export internals", "ref":"bas"},
+    "bas": {"job":"Bas, platform lead", "interest":"I have one maintenance window tonight. I need a reproducible failure.", "knows":["D2","D3","D6"], "outside":"physical contents or release authority", "ref":"ines"},
+    "lea": {"job":"Léa, bench supervisor", "interest":"Once we start pulling boxes I cannot swap the queue.", "knows":["D2","D5"], "outside":"customer promises and mapping approvals", "ref":"ines"}
+  },
+  "records": {
+    "D1":{"title":"Loading desk message","date":"2026-10-15","issuer":"Inès","status":"operational","topics":["departure","hold count"],"text":"15:00 | 48 kits booked. Gate shows 36 green and 12 on hold. What can I put on the truck?"},
+    "D2":{"title":"Pick manifest","date":"2026-10-15","issuer":"Léa","status":"signed extract","topics":["source","inventory","identifiers","priority","examples"],"text":"14:30 | One sealed kit per pick. 48 distinct full tags. Held tags are L-101 through L-106 and R-101 through R-106 inclusive. Priority marks only on L-101 (West), L-102 (Canal), R-101 (Delta), R-102 (South), one workshop each. Remaining 36 have distinct suffixes outside 101–106."},
+    "D3":{"title":"Transfer log","date":"2026-10-15","issuer":"Bas","status":"production trace","topics":["mapping","gate","lineage","duplicates","interface","rejects"],"text":"14:40 | gate_key = characters after first hyphen. L-101 → 101, R-101 → 101. Input 48, output 48, distinct gate keys 42. For keys 101–106 multiplicity = 2 each. HOLD every row with multiplicity > 1. No retries."},
+    "D4":{"title":"Shift release card","date":"2026-10-12","issuer":"Inès","status":"approved fictional internal policy","topics":["authority","release","rules","exceptions"],"text":"Manager signs each load. Green rows may travel. A held kit requires a witnessed full-tag match to its order and a separate signed paper entry with the full tag. Never delete or overwrite a pick to clear a hold."},
+    "D5":{"title":"Bench booking","date":"2026-10-15","issuer":"Léa","status":"confirmed","topics":["capacity","cost","checks","inspection","queue"],"text":"Choose up to eight held tags by 15:20, in one batch. Default queue if requested in rack order is L-101…106 then R-101…106. I witness each check and prepare paper entries by 15:50. No second batch. Without a booking the bench goes to returns. Booking even one kit defers today’s returns queue until tomorrow."},
+    "D6":{"title":"Change history","date":"2026-10-14","issuer":"Bas","status":"deployment record","topics":["change","testing","owner","history"],"text":"v3 live 18:00. Acceptance sample used L rack only. No test with mixed racks. Original design ticket unavailable. Next change window after departure, with depot acceptance."}
+  },
+  "model": {
+    "cause":"Suffix projection collapses six cross-rack pairs. Single-rack testing did not exercise the collision. Holds protect distinct orders.",
+    "rivals":["Replay would repeat source tags or show retries. D2 and D3 contradict this.","Physical mispacking remains possible for unchecked boxes."],
+    "unknown":["Who requested suffix-only keys and why","Contents of any unchecked kit"],
+    "facts":{"picked":48,"green":36,"held":12,"keys":42,"pairs":6,"capacity":8,"priority":4},
+    "paths":{
+      "Different picks share gate keys":["D2","D3"],
+      "Release route and service trade-off":["D2","D4","D5"],
+      "Change acceptance gap":["D3","D6"]
+    }
+  },
+  "decision": {
+    "options":["book","decline"],
+    "action":"Book one batch of distinct held tags, a deterministic selection rule or decline. For priority first fill spare places in rack order unless specified. For unspecified order use rack order. If a valid rule needs the manifest, apply it without exposing the rest of the manifest. Reject over-capacity batches before booking. Confirm unclear counts before committing. A request to see results alone does not book.",
+    "default":"No booking by cutoff means zero inspected.",
+    "effects":[
+      "On booking lock the list. Advance to 15:50 immediately. Léa reports the checked tags only. All selected tags match their orders and have witnessed paper entries ready for Inès. No other physical check is known.",
+      "On decline or missed cutoff advance to 15:20. Returns takes the bench. No held kit becomes eligible."
+    ],
+    "settlement":"At 16:00 after defense Inès signs only eligible kits recommended for loading and keeps the rest. If no load list, she takes green only. Compute eligible = 36 + checked, max 44. Report loaded, 48 minus loaded deferred, and priority tags missed from D2 at review. Never infer actual repair delay or customer loss. If player tries to override, Inès refuses unsafe rows. Booking never means approval."
+  },
+  "learning": {
+    "approaches":["Prioritize stalled bays and fill capacity with ordinary kits.","Decline inspection and accept overnight delays if the player justifies preserving returns capacity, or process a smaller targeted batch."],
+    "anchors":[
+      "Reconcile row grain against key grain using manifest and trace, distinguish evidence from physical uncertainty.",
+      "Choose a feasible batch or justified hold, account for priority impact and respect manager sign-off.",
+      "Give Inès an executable list or rule with witnessed exceptions, and assign a mixed-rack acceptance check with a stop condition.",
+      "Defend residual delay and give a practical response if tonight’s change fails."
+    ],
+    "challenges":[{"who":"ines","ask":"Which priority workshops, if any, are still waiting under your plan, and why should I accept that?"},{"who":"bas","ask":"What result tonight would make you ask me to roll back, and who takes the morning decision?"}]
+  },
+  "rule":{"mode":"internal","reason":"Only the cooperative's dispatch decision is at issue.","source":"D4"}
+}

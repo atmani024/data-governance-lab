@@ -1,0 +1,29 @@
+{
+  "name": "data-governance-lab",
+  "version": "0.2.0",
+  "description": "Rehearse difficult data decisions in a fictional organization. Interview colleagues, examine records and defend a decision under constraints.",
+  "author": {
+    "name": "atmani024"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Data Governance Lab",
+    "developerName": "atmani024",
+    "shortDescription": "Practice data governance",
+    "longDescription": "Investigate a fictional business problem, question colleagues and commit limited resources. Choose one of seven assignments or request a custom role, industry, region and learning goal. Defend your decision and receive formative feedback tied to your work. Use fictional information only. No credentials or legal advice.",
+    "category": "Education & Research",
+    "capabilities": [
+      "Investigate fictional cases",
+      "Defend a decision",
+      "Review evidence-based feedback"
+    ],
+    "defaultPrompt": [
+      "Start Last Dispatch",
+      "Show me the case library",
+      "Surprise me with a CDO assignment in Morocco"
+    ],
+    "brandColor": "#147D78",
+    "composerIcon": "./assets/lab.png",
+    "logo": "./assets/lab.png"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "id": "catalogue-1",
+  "title": "The Empty Catalogue",
+  "settings": {
+    "date": "2026-09-10",
+    "industry": "wholesale",
+    "region": "Lyon and Brussels",
+    "organization": "Rive Nord distribution group",
+    "role": "governance lead",
+    "goal": "metadata adoption",
+    "difficulty": "intermediate",
+    "coaching": "on request"
+  },
+  "brief": {
+    "trigger": "The merger steering group votes on renewing the catalogue in two weeks.",
+    "stakes": "Pricing teams are still calling analysts for definitions.",
+    "mandate": "Run one pilot and recommend a renewal condition.",
+    "limit": "Ava approves group standards. Local owners approve meanings.",
+    "resource": "One two-week squad for form redesign or office hours. Otherwise current workflow continues. Pilot results arrive before the vote.",
+    "output": "A pilot charter naming the workflow, owner, exception path and renewal measure.",
+    "initial": "E1"
+  },
+  "people": {
+    "ava": {
+      "job": "Ava, group sponsor",
+      "interest": "I need a useful renewal test.",
+      "knows": [
+        "E1",
+        "E4",
+        "E5"
+      ],
+      "outside": "entry sequence",
+      "ref": "luc"
+    },
+    "luc": {
+      "job": "Luc, domain steward",
+      "interest": "I lose Friday mornings to two queues.",
+      "knows": [
+        "E2",
+        "E3",
+        "E6"
+      ],
+      "outside": "budget decision",
+      "ref": "ava"
+    },
+    "nina": {
+      "job": "Nina, pricing lead",
+      "interest": "I need to find the right discount rule before quotes go out.",
+      "knows": [
+        "E1",
+        "E2",
+        "E5"
+      ],
+      "outside": "sync design",
+      "ref": "luc"
+    }
+  },
+  "records": {
+    "E1": {
+      "title": "Renewal note",
+      "date": "2026-09-10",
+      "issuer": "Ava",
+      "status": "request",
+      "topics": [
+        "renewal",
+        "brief"
+      ],
+      "text": "All 20 pricing owners trained. Just 4 updated a record last week."
+    },
+    "E2": {
+      "title": "Usage sample",
+      "date": "2026-09-09",
+      "issuer": "Nina",
+      "status": "observed",
+      "topics": [
+        "log",
+        "usage",
+        "training"
+      ],
+      "text": "Same 20 owners last week. 16 started an edit, 4 completed, 12 left at screen 3, 4 never started."
+    },
+    "E3": {
+      "title": "Screen walk",
+      "date": "2026-09-08",
+      "issuer": "Luc",
+      "status": "observed",
+      "topics": [
+        "friction",
+        "form",
+        "process"
+      ],
+      "text": "Screen 3 requires 18 fields already in the Lyon source register. Brussels uses another register with no shared ID. Sample of 3 Lyon editors shows repeat entry."
+    },
+    "E4": {
+      "title": "Pilot terms",
+      "date": "2026-09-01",
+      "issuer": "Ava",
+      "status": "fictional internal policy",
+      "topics": [
+        "exceptions",
+        "scope",
+        "authority"
+      ],
+      "text": "One squad. Lyon can prefill by ID subject to local sign-off. Both sites can attend office hours. Exceptions expire after 14 days. Group changes require Ava."
+    },
+    "E5": {
+      "title": "Service test",
+      "date": "2026-09-09",
+      "issuer": "Nina",
+      "status": "baseline",
+      "topics": [
+        "outcome",
+        "findability",
+        "search"
+      ],
+      "text": "Of 10 standard discount questions, users found the approved answer unaided for 3. Repeat with equivalent questions after pilot."
+    },
+    "E6": {
+      "title": "Site roster",
+      "date": "2026-09-09",
+      "issuer": "Luc",
+      "status": "verified",
+      "topics": [
+        "cohort",
+        "site",
+        "denominator"
+      ],
+      "text": "10 owners per site. Completions last week Lyon 2, Brussels 2. No site breakdown of abandoned edits."
+    }
+  },
+  "model": {
+    "cause": "Duplicate entry burdens Lyon. Funnel losses cluster at screen 3 but causality across both sites remains open.",
+    "rivals": [
+      "All attended training, skill transfer unknown.",
+      "Brussels ID gap limits automatic reuse."
+    ],
+    "unknown": [
+      "Individual reasons for abandoning",
+      "Effect on future retention"
+    ],
+    "facts": {
+      "owners": 20,
+      "starts": 16,
+      "completed": 4,
+      "abandoned": 12,
+      "baseline": 3,
+      "questions": 10
+    },
+    "paths": {
+      "Funnel": [
+        "E1",
+        "E2"
+      ],
+      "Pilot boundaries": [
+        "E3",
+        "E4",
+        "E6"
+      ],
+      "Business outcome": [
+        "E5"
+      ]
+    }
+  },
+  "decision": {
+    "action": "Commit to a prefill prototype or facilitated clinics.",
+    "default": "No pilot. Baseline only.",
+    "effects": [
+      "After two weeks Lyon 7/10 complete, Brussels 2/10. Unaided answers 4/10. One stale prefill flagged.",
+      "After two weeks Lyon 4/10 and Brussels 4/10 complete. Unaided answers 6/10. Two owners request recurring help."
+    ],
+    "settlement": "Report the observed pilot only. Ava defers unconditional group rollout without an acceptance threshold. Recheck localization and effort. No claim of causal lift.",
+    "options": [
+      "prefill",
+      "clinic"
+    ]
+  },
+  "learning": {
+    "approaches": [
+      "Test prefill with a stale-value stop rule.",
+      "Run clinics and measure unassisted use before scaling."
+    ],
+    "anchors": [
+      "Distinguish reach, completion and usable answers. Limit generalization from Lyon.",
+      "Choose a bounded pilot and acknowledge the excluded benefit.",
+      "Assign approval, expiry and a comparable business outcome with threshold.",
+      "Adapt the renewal proposal to adverse evidence or lack of a pilot."
+    ],
+    "challenges": [
+      {
+        "who": "nina",
+        "ask": "What would change your mind if more edits bring no faster answers?"
+      },
+      {
+        "who": "ava",
+        "ask": "If the squad disappears next month, who keeps this working?"
+      }
+    ]
+  },
+  "rule": {
+    "mode": "internal",
+    "reason": "The decision is governed by the fictional organization’s own mandate. No external legal conclusion is assessed.",
+    "source": "E4"
+  }
+}

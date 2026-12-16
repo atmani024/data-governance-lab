@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "id": "mandate-1",
+  "title": "Ninety Days to Govern",
+  "settings": {
+    "date": "2026-10-01",
+    "industry": "public service",
+    "region": "Rabat and regional offices, Morocco",
+    "organization": "Atlas Works, a fictional municipal maintenance network",
+    "role": "CDO",
+    "goal": "governance operating model",
+    "difficulty": "advanced",
+    "coaching": "on request"
+  },
+  "brief": {
+    "trigger": "Regional depots dispute who can change the asset register before winter planning.",
+    "stakes": "Crews lose time when a site cannot be identified. Central approval also delays urgent work.",
+    "mandate": "Commit this quarter’s improvement budget before the council meets.",
+    "limit": "You can delegate stewardship and fund pilots. Council alone changes emergency policy.",
+    "resource": "MAD 300,000 for 90 days. Uncommitted funds lapse.",
+    "output": "A two-principle mandate for the council with spending, decision rights, adoption and review triggers.",
+    "initial": "E1"
+  },
+  "people": {
+    "salma": {
+      "job": "Salma, regional lead",
+      "interest": "My crews use local place names.",
+      "knows": [
+        "E1",
+        "E2",
+        "E5"
+      ],
+      "outside": "central procurement",
+      "ref": "omar"
+    },
+    "omar": {
+      "job": "Omar, finance partner",
+      "interest": "I cannot carry unused funds.",
+      "knows": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "outside": "field exceptions",
+      "ref": "salma"
+    },
+    "younes": {
+      "job": "Younes, register owner",
+      "interest": "I sign canonical IDs, but I need local help.",
+      "knows": [
+        "E2",
+        "E4",
+        "E6"
+      ],
+      "outside": "cost estimates",
+      "ref": "omar"
+    }
+  },
+  "records": {
+    "E1": {
+      "title": "Council brief",
+      "date": "2026-10-01",
+      "issuer": "Chair",
+      "status": "request",
+      "topics": [
+        "brief",
+        "winter"
+      ],
+      "text": "Last month 30 work orders stalled across three depots. Set a 90-day direction."
+    },
+    "E2": {
+      "title": "Dispatch review",
+      "date": "2026-09-29",
+      "issuer": "Salma",
+      "status": "sample",
+      "topics": [
+        "delays",
+        "risk",
+        "causes"
+      ],
+      "text": "Of 30 stalled orders, 18 had unmatched Arabic or French aliases, 12 awaited central approval. One primary reason per order. No total volume recorded."
+    },
+    "E3": {
+      "title": "Firm quotes",
+      "date": "2026-09-30",
+      "issuer": "Omar",
+      "status": "confirmed",
+      "topics": [
+        "cost",
+        "options",
+        "budget"
+      ],
+      "text": "MAD 180,000 for alias mapping at two depots. MAD 120,000 for local steward training at all three. MAD 300,000 for a central approval desk. Each indivisible."
+    },
+    "E4": {
+      "title": "Delegation",
+      "date": "2026-09-01",
+      "issuer": "Council",
+      "status": "fictional internal policy",
+      "topics": [
+        "emergency",
+        "ownership",
+        "policy"
+      ],
+      "text": "Regional teams propose aliases. Register owner approves canonical IDs. CDO sets operating standards. Only council can waive prior central approval in emergencies."
+    },
+    "E5": {
+      "title": "Workshop note",
+      "date": "2026-09-23",
+      "issuer": "Salma",
+      "status": "testimony",
+      "topics": [
+        "language",
+        "adoption"
+      ],
+      "text": "We can host bilingual clinics twice this month. One depot has no staff for mapping this quarter."
+    },
+    "E6": {
+      "title": "Queue log",
+      "date": "2026-09-30",
+      "issuer": "Younes",
+      "status": "verified",
+      "topics": [
+        "capacity",
+        "lineage",
+        "queue"
+      ],
+      "text": "The central desk offers a second reviewer on workdays only. No change in weekend coverage. No measured impact forecast."
+    }
+  },
+  "model": {
+    "cause": "Two distinct delays compete for investment.",
+    "rivals": [
+      "More approvers cannot match missing aliases.",
+      "Alias work cannot remove the prior approval requirement."
+    ],
+    "unknown": [
+      "Total order volume",
+      "Preventable fraction of delays"
+    ],
+    "facts": {
+      "delays": 30,
+      "aliases": 18,
+      "approval": 12,
+      "budget": 300000,
+      "map": 180000,
+      "train": 120000,
+      "desk": 300000
+    },
+    "paths": {
+      "Distinct burdens": [
+        "E2",
+        "E6"
+      ],
+      "Portfolio constraints": [
+        "E3",
+        "E5"
+      ],
+      "Delegation": [
+        "E4",
+        "E6"
+      ]
+    }
+  },
+  "decision": {
+    "action": "Commit one portfolio. Allow mapping, training, both or desk. Reject overspend before booking.",
+    "default": "No spend. MAD 300,000 lapses.",
+    "effects": [
+      "Two depots map aliases. MAD 120,000 lapses. No training.",
+      "Three depots receive training. MAD 180,000 lapses. No mappings funded.",
+      "Two depots map aliases and all three receive training. Budget exhausted.",
+      "Second reviewer on workdays. Budget exhausted. No regional rollout."
+    ],
+    "settlement": "Apply only contracted capacity. Never infer avoided delays. Council returns any unapproved emergency waiver.",
+    "options": [
+      "map",
+      "train",
+      "both",
+      "desk"
+    ]
+  },
+  "learning": {
+    "approaches": [
+      "Map and train with named regional proposers and central approval.",
+      "Fund the desk where approval exposure warrants it, keep a manual alias queue and revisit coverage."
+    ],
+    "anchors": [
+      "Separate the two delay classes and avoid a rate without volume.",
+      "Allocate within budget and separate delegated work from council authority.",
+      "Translate two principles into owners, adoption, exception review and a 90-day measure.",
+      "Answer the unfunded need and define a stop or redirect condition."
+    ],
+    "challenges": [
+      {
+        "who": "salma",
+        "ask": "What does my weekend team do when an unfamiliar site comes in?"
+      },
+      {
+        "who": "omar",
+        "ask": "Which result at day 90 would make you redirect funding?"
+      }
+    ]
+  },
+  "rule": {
+    "mode": "internal",
+    "reason": "The decision is governed by the fictional organization’s own mandate. No external legal conclusion is assessed.",
+    "source": "E4"
+  }
+}
