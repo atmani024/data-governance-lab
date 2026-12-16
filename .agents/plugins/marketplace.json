@@ -1,0 +1,10 @@
+{
+  "name": "governance-practice",
+  "interface": {"displayName": "Governance Practice"},
+  "plugins": [{
+    "name": "data-governance-lab",
+    "source": {"source": "local", "path": "./plugins/data-governance-lab"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}

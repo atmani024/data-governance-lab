@@ -1,0 +1,16 @@
+{
+  "name": "data-governance-lab",
+  "version": "0.1.0",
+  "description": "Rehearse difficult data decisions in a fictional organization. Interview colleagues, examine records and defend a decision under constraints.",
+  "author": {"name": "atmani024"},
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Data Governance Lab",
+    "developerName": "atmani024",
+    "shortDescription": "Practice data governance decisions",
+    "longDescription": "Investigate a live business problem in a fictional team. Test a theory against records, commit resources and defend your decision for formative feedback.",
+    "category": "Productivity",
+    "capabilities": ["Interactive practice"],
+    "defaultPrompt": ["Start Last Dispatch", "Surprise me with a CDO simulation", "Practice project delivery in healthcare"]
+  }
+}

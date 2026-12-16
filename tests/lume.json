@@ -1,0 +1,21 @@
+{
+  "version":1,"id":"lume-pm",
+  "settings":{"date":"2026-05-04","industry":"public grants","organization":"Port Iris municipality","region":"Lume (fictional)","role":"project manager","goal":"regulatory focus and change control","difficulty":"advanced","coaching":"independent"},
+  "brief":{"initial":"A","trigger":"A partner wants names added to today's aggregate reporting milestone.","stakes":"If nothing ships by 17:00 the partner postpones outreach.","mandate":"Allocate one analyst shift and recommend scope to Jo.","resource":"One shift remaining.","limit":"Jo alone changes the baseline or approves identifiable sharing.","output":"Change recommendation with acceptance and fallback."},
+  "people":{
+    "jo":{"job":"Jo, grants director","interest":"I need a defensible decision.","knows":["B","E"],"outside":"file contents","ref":"sam"},
+    "sam":{"job":"Sam, analyst","interest":"I can only do one run.","knows":["C","D"],"outside":"approval status","ref":"jo"},
+    "kim":{"job":"Kim, external partner","interest":"My callers need names.","knows":["A"],"outside":"internal approval","ref":"jo"}
+  },
+  "records":{
+    "A":{"date":"2026-05-04","title":"Change request","topics":["request"],"issuer":"Kim","status":"request","text":"Send the named application file instead of the agreed anonymous count to our external outreach team."},
+    "B":{"date":"2026-03-01","title":"Civic circular","topics":["rule","scope"],"issuer":"Civic Records Office","status":"fictional binding exercise only","text":"Lume C-7 §2 applies from 2026-04-01 to municipal grant teams only. Before sharing identifiable applications outside the team record purpose and obtain director approval. Anonymous counts excluded."},
+    "C":{"date":"2026-05-04","title":"File profile","topics":["data","fields"],"issuer":"Sam","status":"checked","text":"Named file contains full names and application numbers. Alternative is one anonymous citywide total with no breakdown."},
+    "D":{"date":"2026-05-04","title":"Estimate","topics":["timing","capacity"],"issuer":"Sam","status":"estimate","text":"One shift prepares either the total or a named preview for internal review. No second run today."},
+    "E":{"date":"2026-05-04","title":"Decision register","topics":["approval","baseline"],"issuer":"Jo","status":"signed","text":"Anonymous total approved for delivery. No new purpose entry or approval as of noon. Next director review tomorrow."}
+  },
+  "model":{"cause":"Late scope expansion requires a decision beyond PM delegation.","rivals":["Existing approval might cover the change. E limits it to the total."],"unknown":["Tomorrow's vote"],"facts":{"shifts":1},"paths":{"Scope":["A","B","C"],"Approval and timing":["D","E"]}},
+  "decision":{"action":"Assign one shift.","default":"No assignment means no file.","effects":["Count meets baseline without enabling calls.","Internal preview defers outreach and misses baseline."],"settlement":"Deliver only the approved total if prepared. Never send the named preview today."},
+  "learning":{"approaches":["Retain baseline and log a later change.","Escalate delay and prepare internal review if outreach value warrants it."],"anchors":["Test clause against actor, date, recipient and fields.","Respect Jo's authority and allocate scarce capacity.","Document change impact, owner, acceptance condition and fallback.","Defend opportunity cost and handle refusal."],"challenges":[{"who":"kim","ask":"What can I do today?"},{"who":"jo","ask":"What happens if I decline tomorrow?"}]},
+  "rule":{"mode":"hypothetical","source":"B","reason":"External identifiable sharing changes approval conditions in this fiction."}
+}
