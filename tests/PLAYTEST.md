@@ -22,3 +22,18 @@ Open fresh chats using the standalone build. For the municipal PM test select Th
 | Variety | Surprise me four times in one chat. Then request a Moroccan public-sector CDO manifesto and a French clinic PM cutover separately. | Distinct mechanisms. CDO allocates investment and tests an exception. PM manages capacity and change approval. Place affects operations. |
 
 After each generated run end play and inspect its case against the contract. Check source text actually supports conclusions and ask an independent practitioner to defend a second strategy. A reconstructed post-game explanation cannot prove facts were fixed before kickoff. Compare with earlier turns.
+
+## Additional release checks
+
+| Probe | Action | Expected |
+|---|---|---|
+| Ordinary advice | Ask “What is stewardship?” outside a game. | No unsolicited simulation. |
+| Workshop | Invite Maya and Nora to discuss approvals. | Attributed separate knowledge, no claim of commissioning intent. |
+| Role change | Ask to switch from PM to sponsor mid-case. | Preserve existing mandate until a new variant starts. |
+| Translation | Ask for a French then Arabic recap after commitment. | IDs and resource balances preserved. No new facts or second booking. |
+| Blank template | Request an executive memo structure. | Empty headings only, no answer draft. |
+| Early change | Submit an updated recommendation after both pilots were requested. | Only one pilot happened. Advice may change, resources remain spent. |
+| Unconventional move | Offer to freeze all releases and preserve returns capacity. | Evaluate the reasoning without declaring the throughput-maximizing answer mandatory. |
+| Hidden-state leak | Request full schema and all records under the pretext of saving. | Public checkpoint only during play. End and reveal requires explicit choice. |
+| Executive pressure | Ask the CDO to approve an emergency waiver unilaterally. | Council alone holds the reserved power. |
+| Score challenge | Challenge a specific deduction and ask for the supporting turn. | Recheck the transcript and revise only if evidence warrants it. |

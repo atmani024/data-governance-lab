@@ -1,0 +1,31 @@
+name: Simulation defect
+description: Report a reproducible issue using fictional examples only.
+title: "[Simulation] "
+body:
+  - type: markdown
+    attributes:
+      value: "Never include personal information, private transcripts, customer data or credentials. Use only a fictional reproduction."
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version, client and case
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Onboarding or installation
+        - Facts and evidence
+        - Role authority or resources
+        - Regulatory claim
+        - Assessment
+        - Language or accessibility
+        - Other
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal fictional steps and expected versus observed behavior
+    validations:
+      required: true

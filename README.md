@@ -1,27 +1,42 @@
 # Data Governance Lab
 
-**The Antwerp truck leaves at 16:00. Twelve kits are on hold. You have one inspection slot and four workshops waiting. What do you do first?**
+<img src="plugins/data-governance-lab/assets/lab.png" width="88" alt="Data Governance Lab flask with three connected nodes">
 
-Practice a decision in a fictional organization using your own ChatGPT access. Ask colleagues questions, inspect records, commit resources, deliver a short recommendation and defend it twice. Finish with feedback tied to your actual decisions. Solo draft v0.1.0, no hosted service, API key, database or public listing. Your client's plan, tools and usage limits still apply.
+**The Antwerp truck leaves at 16:00. Twelve kits are on hold. Four workshops are waiting. You have one inspection slot. What do you do first?**
 
-## Get this draft
+A skills-only ChatGPT practice lab. Question colleagues, compare records, commit scarce resources, hand over a decision and defend it twice. The debrief ties feedback to your own actions. **v0.2.0 is a development preview.** No server, API key, database or public listing. Your client's tools and plan limits apply.
 
-Download the [branch ZIP](https://github.com/atmani024/data-governance-lab/archive/refs/heads/rebuild/decision-lab.zip) and extract it, or run the following with repository access.
+## Pick an assignment
+
+| Ask for | Your job | Decision |
+|---|---|---|
+| Last Dispatch | Dispatch steward | Which kits get checked before departure? |
+| Two Numbers, One Board | Banking consultant | How should one analyst day be spent before close? |
+| The Empty Catalogue | Governance lead | Which adoption pilot deserves a squad? |
+| Ninety Days to Govern | CDO | How should a regional network spend MAD 300,000? |
+| The Migration Deadline | Project manager | What can a clinic deliver in one shift? |
+| The Second Purpose | AI governance lead | How should a housing team route ten visits? |
+| The Partner Request | Project manager | Does a late change fall within a fictional municipal rule? |
+
+Or say “Surprise me”, “Guide me through a DAMA lineage exercise in French retail”, “Je veux défendre une charte de gouvernance en tant que CDO au Maroc” or “أريد أن أتدرب على معالجة مشكلة في جودة البيانات في قطاع التأمين”. Preferences are optional. Language support is model-dependent.
+
+## Try it without installation
+
+If you have the standalone PLAY.md, attach it to a new ChatGPT chat and say **“Use this facilitator guide. Show me the case library and wait.”** For an immediate start replace the second sentence with **“Start Last Dispatch.”** Avoid opening the attachment in advance if you want to avoid spoilers.
+
+To build it, [download and extract this branch](https://github.com/atmani024/data-governance-lab/archive/refs/heads/rebuild/decision-lab.zip) or run the commands below with repository access.
 
 ```sh
 git clone --branch rebuild/decision-lab --single-branch https://github.com/atmani024/data-governance-lab.git
 cd data-governance-lab
+python3 tools/build.py
 ```
 
-## Play without installing
+On Windows use `py -3 tools/build.py` from the extracted root. The build uses only Python's standard library. It writes `dist/PLAY.md` and `dist/data-governance-lab.zip`. Alternatively, attach SKILL.md, references/contract.md and references/dispatch.json from [run-lab](plugins/data-governance-lab/skills/run-lab) for the first case alone.
 
-1. From the extracted folder open `plugins/data-governance-lab/skills/run-lab/`. Attach `SKILL.md` and the three files inside `references/` to a fresh chat. Avoid reading the case file if you want the mystery.
-2. Send **“Use the attached Data Governance Lab facilitator guide and resources. Start Last Dispatch. Show only the opening and wait.”**
-3. If you prefer one attachment or plain text, run `python3 tools/build.py` from the repository root (Windows with Python launcher, `py -3 tools/build.py`). Attach or paste the entire generated `dist/PLAY.md` instead of the four files and use the same request. For custom play replace “Start Last Dispatch” with a prompt below.
+## Local plugin installation
 
-## Install locally
-
-Use a client with local plugin support. From the extracted repository root with a current Codex CLI, run these commands. Keep the checkout in place.
+From the checkout root with a current Codex CLI, keep the checkout in place and run:
 
 ```sh
 codex plugin marketplace add .
@@ -29,26 +44,25 @@ codex plugin add data-governance-lab@governance-practice --json
 codex plugin list
 ```
 
-Check for version 0.1.0. In a new session select Data Governance Lab and send **“Run Data Governance Lab. Start Last Dispatch.”**
+Verify version 0.2.0, then open a fresh session and select Data Governance Lab. On supported ChatGPT desktop clients, open this repository as a project, restart the app, open **Plugins Directory**, choose **Governance Practice**, and install **Data Governance Lab** if needed. If local sources are unavailable use the standalone route. The generated ZIP contains just the plugin and license, unlike the repository download. [Official packaging guide](https://developers.openai.com/plugins/build/plugins).
 
-On supported ChatGPT desktop clients, open the repository as a project, restart the app, open **Plugins Directory**, select the **Governance Practice** source and install **Data Governance Lab** if needed. Start a fresh chat with it selected. If local sources are unavailable, use the attachment route. The build also produces `dist/data-governance-lab.zip` for package inspection. It is not the GitHub source ZIP. No developer submission, workspace publication or MCP configuration is required for local play.
+## How to play
 
-[OpenAI package and local installation guide](https://developers.openai.com/plugins/build/plugins) · [Skill guide](https://developers.openai.com/plugins/build/skills)
+Ask for a records index, request a document in your own words, interview a colleague or call a meeting. Ask “what if” to explore before committing. Say “recap” to see your notes or “checkpoint” before leaving. Provide your own decision and say “submit as final”. Answer one objection at a time. Ask for a retry or a learning note after review.
 
-## Try a different job
+For hints select guided, on request (default) or independent. Time estimates describe session length. Chat turns never consume simulated hours. A generated case may drift, and a public checkpoint cannot recover a lost hidden case. Distributed resources contain spoilers. No secure exam, professional credit, persistent learner account or legal advice. Use fictional information only. Request regulation focus explicitly for scope practice. If a current source cannot be checked, use a dated exercise, an explicit hypothetical or a case independent of the claim.
 
-- “Surprise me. Advanced. No hints.”
-- “I’m the CDO of a Moroccan public agency. Let me practice turning a governance manifesto into decisions.”
-- “Give me a French clinic migration as project manager, PMP-style, guided.”
-- “I’m a retail steward practicing DAMA metadata management. Coach only when asked.”
-- “Regulation focus. Test whether a proposed reuse falls in scope. Use a labeled hypothetical if you cannot verify a current source.”
+## Develop and review
 
-Any preferences can be omitted. Speak naturally. Ask for the records index, talk to a colleague, propose a theory, request a recap or commit to a move. Asking “what if” keeps the choice open. Say “Submit as final” with your work, then answer each challenge. Ask for a checkpoint before leaving a long session.
+Use Python 3.12 and a virtual environment for authoring checks.
 
-## Limits and next milestones
+```sh
+python3 -m pip install -r requirements-dev.txt
+python3 tools/validate.py
+python3 -m unittest discover -s tests -v
+python3 tools/build.py
+```
 
-Distributed files contain spoilers. Generated facts and conversation state rely on the model. A checkpoint helps with continuity but cannot restore a lost hidden case. No cross-chat memory guarantee, secure exam, legal advice, PMI credit or certification. Use fictional data only. Regional context alone never triggers an external requirement. A current legal claim needs primary-source verification. Named rules without verification require an explicit fallback choice.
+[Author a case](docs/authoring.md) · [Product scope](docs/product-specification.md) · [Case schema](schema/case.schema.json) · [Design review](docs/review.md) · [Behavior probes](tests/PLAYTEST.md) · [Pilot plan](tests/pilot.md) · [Release checklist](docs/release.md) · [Original materials](history/)
 
-Run `python3 -m unittest discover -s tests -v` with Python 3.9+ from the root. No third-party dependencies. Offline checks cover data and packaging. Next steps are clean desktop play, independent runs of the [behavior probes](tests/PLAYTEST.md), then calibration against two practitioners' alternative answers before adding more authored cases. Consider durable state only if real runs show a need.
-
-[Review and design decisions](docs/review.md) · [Case and state contract](plugins/data-governance-lab/skills/run-lab/references/contract.md) · [Original design archive](history/)
+Next milestones are independent desktop and mobile play, rubric calibration, publisher verification and privacy/support review. No external publication has been authorized.
