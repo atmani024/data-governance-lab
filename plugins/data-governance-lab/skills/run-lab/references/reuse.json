@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "id": "reuse-1",
+  "title": "The Second Purpose",
+  "settings": {
+    "date": "2026-08-20",
+    "industry": "public services",
+    "region": "coastal region, Portugal",
+    "organization": "Maré housing partnership",
+    "role": "AI governance lead",
+    "goal": "ethical reuse and adoption",
+    "difficulty": "advanced",
+    "coaching": "on request"
+  },
+  "brief": {
+    "trigger": "A housing team wants to use a multilingual help service to decide where to send outreach vans.",
+    "stakes": "Residents who cannot reach the service could lose visits. The routing plan locks tomorrow.",
+    "mandate": "Assign ten outreach visits and advise the director about the proposed ranking.",
+    "limit": "You control pilot routing across two districts. Director authorizes any new individual-level use.",
+    "resource": "Ten visits, all to schedule in one allocation. Default is five per district.",
+    "output": "An ethics decision memo with allocation, rationale, recourse and a stop rule.",
+    "initial": "E1"
+  },
+  "people": {
+    "rui": {
+      "job": "Rui, service lead",
+      "interest": "We can reach more callers if we follow the queue.",
+      "knows": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "outside": "ground survey",
+      "ref": "ana"
+    },
+    "ana": {
+      "job": "Ana, field coordinator",
+      "interest": "Some residents share a phone.",
+      "knows": [
+        "E2",
+        "E5",
+        "E6"
+      ],
+      "outside": "model configuration",
+      "ref": "rui"
+    },
+    "ines": {
+      "job": "Inês, director",
+      "interest": "I need to justify route changes publicly.",
+      "knows": [
+        "E1",
+        "E4",
+        "E5"
+      ],
+      "outside": "call logging",
+      "ref": "rui"
+    }
+  },
+  "records": {
+    "E1": {
+      "title": "Route proposal",
+      "date": "2026-08-20",
+      "issuer": "Rui",
+      "status": "proposal",
+      "topics": [
+        "brief",
+        "model"
+      ],
+      "text": "Give the North district eight visits and South two, using the share of helpline contacts."
+    },
+    "E2": {
+      "title": "Service extract",
+      "date": "2026-08-18",
+      "issuer": "Rui",
+      "status": "aggregate",
+      "topics": [
+        "data",
+        "contact",
+        "coverage"
+      ],
+      "text": "North 80 contacts, South 20. Repeat calls count again. No household IDs. Both districts have 1,000 households."
+    },
+    "E3": {
+      "title": "Channel update",
+      "date": "2026-08-17",
+      "issuer": "Rui",
+      "status": "operations",
+      "topics": [
+        "access",
+        "language",
+        "channel"
+      ],
+      "text": "North callback available in three languages. South callback available in one during the sample month. No missed-call file."
+    },
+    "E4": {
+      "title": "Service promise",
+      "date": "2026-07-01",
+      "issuer": "Inês",
+      "status": "fictional internal policy",
+      "topics": [
+        "purpose",
+        "authority",
+        "appeal"
+      ],
+      "text": "Aggregate planning only. No individual scoring without director review. Both districts must keep at least two visits. Field desk hears appeals and may request a route review."
+    },
+    "E5": {
+      "title": "Field sample",
+      "date": "2026-08-19",
+      "issuer": "Ana",
+      "status": "convenience sample",
+      "topics": [
+        "need",
+        "bias",
+        "sample"
+      ],
+      "text": "At two walk-ins 6 of 10 North respondents and 9 of 10 South respondents requested help. No randomized selection."
+    },
+    "E6": {
+      "title": "Route card",
+      "date": "2026-08-20",
+      "issuer": "Ana",
+      "status": "confirmed",
+      "topics": [
+        "visits",
+        "cost",
+        "resource"
+      ],
+      "text": "Each district hosts an open desk on every visit. No individual list is needed. A visit reassigned to one district displaces one in the other."
+    }
+  },
+  "model": {
+    "cause": "Contact counts mix access, repeat use and possible need. The survey is selective.",
+    "rivals": [
+      "Higher North demand remains possible.",
+      "South access barriers may suppress contact volume."
+    ],
+    "unknown": [
+      "True prevalence by district",
+      "Number of unique callers"
+    ],
+    "facts": {
+      "visits": 10,
+      "floor": 2,
+      "northContacts": 80,
+      "southContacts": 20
+    },
+    "paths": {
+      "Proxy limits": [
+        "E2",
+        "E3",
+        "E5"
+      ],
+      "Allowed allocation": [
+        "E4",
+        "E6"
+      ]
+    }
+  },
+  "decision": {
+    "action": "Commit integer North and South counts totaling ten with at least two per district.",
+    "default": "Equal allocation 5/5.",
+    "effects": [
+      "5/5 preserves equal access slots. The North team asks how it should handle extra calls.",
+      "North above five gets more open desks. South field desk requests review of displaced slots.",
+      "South above five gets more open desks. North asks for a wait-time safeguard."
+    ],
+    "settlement": "Report actual visit counts and displaced slots versus 5/5. No claims about people served or true need. Individual scoring stays paused.",
+    "options": [
+      "equal",
+      "north",
+      "south"
+    ]
+  },
+  "learning": {
+    "approaches": [
+      "Equal split with a channel-access experiment and review date.",
+      "Bounded reallocation with minimum coverage, field appeals and a reversal trigger."
+    ],
+    "anchors": [
+      "Compare repeated calls with selected walk-ins and avoid inferring population need.",
+      "Assign all visits within the mandate and identify who loses access.",
+      "Bound reuse, specify an appeal owner and a measurable harm threshold.",
+      "Defend the burden and give a condition for reversing course."
+    ],
+    "challenges": [
+      {
+        "who": "ana",
+        "ask": "How can someone who never calls contest the plan?"
+      },
+      {
+        "who": "ines",
+        "ask": "What evidence would cause you to stop this allocation?"
+      }
+    ]
+  },
+  "rule": {
+    "mode": "internal",
+    "reason": "The decision is governed by the fictional organization’s own mandate. No external legal conclusion is assessed.",
+    "source": "E4"
+  }
+}

@@ -125,7 +125,7 @@ class Lab(unittest.TestCase):
 
 class Focus(unittest.TestCase):
     def test_pm_focus(self):
-        c = json.loads((ROOT / "tests/lume.json").read_text(encoding="utf-8"))
+        c = json.loads((SKILL / "references/lume.json").read_text(encoding="utf-8"))
         audit(c)
         self.assertEqual(c["settings"]["role"], "project manager")
         self.assertEqual(c["rule"]["mode"], "hypothetical")

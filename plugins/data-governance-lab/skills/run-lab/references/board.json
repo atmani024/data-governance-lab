@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "id": "board-1",
+  "title": "Two Numbers, One Board",
+  "settings": {
+    "date": "2026-07-06",
+    "industry": "retail banking",
+    "region": "France",
+    "organization": "Montclair regional bank",
+    "role": "consultant",
+    "goal": "reconcile board reporting",
+    "difficulty": "intermediate",
+    "coaching": "on request"
+  },
+  "brief": {
+    "trigger": "The Paris board pack locks Friday. Sales and Finance both use “new lending revenue”.",
+    "stakes": "Directors may set targets from the wrong measure.",
+    "mandate": "Assign one analyst today and advise the COO what to publish.",
+    "limit": "Finance signs the board measure. Sales controls its own view. You cannot publish or change production.",
+    "resource": "One analyst day for a manual tie-out or a dashboard replay. No assignment leaves only existing records.",
+    "output": "A board note with calculation, named approvers and a control for the next close.",
+    "initial": "E1"
+  },
+  "people": {
+    "maya": {
+      "job": "Maya, Finance controller",
+      "interest": "My director needs a traceable number before Friday.",
+      "knows": [
+        "E1",
+        "E3",
+        "E4"
+      ],
+      "outside": "dashboard schedule",
+      "ref": "nora"
+    },
+    "idriss": {
+      "job": "Idriss, sales director",
+      "interest": "My teams need a same-day pipeline view.",
+      "knows": [
+        "E1",
+        "E2"
+      ],
+      "outside": "quarter-end adjustments",
+      "ref": "maya"
+    },
+    "nora": {
+      "job": "Nora, data engineer",
+      "interest": "I can reproduce a run, but someone has to own the business decision.",
+      "knows": [
+        "E2",
+        "E5",
+        "E6"
+      ],
+      "outside": "original commissioning intent",
+      "ref": "maya"
+    }
+  },
+  "records": {
+    "E1": {
+      "title": "COO message",
+      "date": "2026-07-06",
+      "issuer": "COO",
+      "status": "request",
+      "topics": [
+        "brief",
+        "pack"
+      ],
+      "text": "Q2 booked fees €2.05m. Finance reports €1.84m. What goes in the pack?"
+    },
+    "E2": {
+      "title": "Sales extract",
+      "date": "2026-07-02",
+      "issuer": "Idriss",
+      "status": "operational",
+      "topics": [
+        "bookings",
+        "CRM",
+        "sales"
+      ],
+      "text": "Q2 booked origination fees in CRM, including subsequent status changes, €2.05m. Used for pipeline management."
+    },
+    "E3": {
+      "title": "Close workbook",
+      "date": "2026-07-05",
+      "issuer": "Maya",
+      "status": "approved",
+      "topics": [
+        "adjustments",
+        "recognition",
+        "finance"
+      ],
+      "text": "Q2 booked €2.05m less €0.13m pending eligibility and €0.08m reversed. The sets do not overlap. Finance Director approved €1.84m. Manual workbook, no link from board deck."
+    },
+    "E4": {
+      "title": "Reporting charter",
+      "date": "2026-06-01",
+      "issuer": "COO",
+      "status": "fictional internal policy",
+      "topics": [
+        "sign-off",
+        "owner",
+        "definition"
+      ],
+      "text": "Board uses recognized fees signed by Finance. Sales owns the bookings view. Any replacement must document the calculation, approver and reconciliation owner. A signed workbook is acceptable."
+    },
+    "E5": {
+      "title": "Analytics run",
+      "date": "2026-07-03",
+      "issuer": "Nora",
+      "status": "production trace",
+      "topics": [
+        "dashboard",
+        "pipeline",
+        "lineage"
+      ],
+      "text": "Tile “new lending revenue” = €1.92m. CRM snapshot 18:00 excludes pending €0.13m. Reversal file €0.08m arrives at 20:00. No later join."
+    },
+    "E6": {
+      "title": "Product register",
+      "date": "2026-07-04",
+      "issuer": "Analytics",
+      "status": "draft",
+      "topics": [
+        "approval",
+        "intent",
+        "register"
+      ],
+      "text": "Display tested by Analytics. Board-use field blank. Original request unavailable. No automated reconciliation. A replay is sandbox only."
+    }
+  },
+  "model": {
+    "cause": "An early snapshot and ambiguous label make the tile unsuitable as a signed board figure.",
+    "rivals": [
+      "Sales error is not implied by a legitimate difference of purpose.",
+      "Timing explains the tile difference without proving its intended use."
+    ],
+    "unknown": [
+      "Original requester and intended purpose of the tile"
+    ],
+    "facts": {
+      "booked": 205,
+      "pending": 13,
+      "reversed": 8,
+      "tile": 192,
+      "recognized": 184,
+      "unit": "EUR 10000"
+    },
+    "paths": {
+      "Recognition bridge": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "Tile arithmetic and limits": [
+        "E3",
+        "E5",
+        "E6"
+      ],
+      "Separate use and authority": [
+        "E2",
+        "E4"
+      ]
+    }
+  },
+  "decision": {
+    "action": "Allocate the analyst to close checking or replay once.",
+    "default": "No analyst work. Existing approval stands.",
+    "effects": [
+      "Manual tie-out confirms the workbook and links a signed bridge. No replay.",
+      "Sandbox replay with reversals gives €1.84m. No new approval or manual bridge."
+    ],
+    "settlement": "Finance accepts the signed workbook if recommended, with a link still needed if unassigned. A tile-only recommendation is returned for revision. No live change occurs.",
+    "options": [
+      "tie",
+      "replay"
+    ]
+  },
+  "learning": {
+    "approaches": [
+      "Publish the signed figure with a separate labeled sales appendix.",
+      "Publish only the signed measure and quarantine the tile pending purpose approval."
+    ],
+    "anchors": [
+      "Reconcile the two figures and distinguish any tile calculation from its unknown purpose.",
+      "Use analyst time proportionately and respect Finance approval.",
+      "Specify a current source, distinct uses and who tests the reversal handoff before next close.",
+      "Defend timeliness and a fallback for late data."
+    ],
+    "challenges": [
+      {
+        "who": "idriss",
+        "ask": "How will my branches see bookings on the day?"
+      },
+      {
+        "who": "maya",
+        "ask": "What do I sign if the evening file is late next quarter?"
+      }
+    ]
+  },
+  "rule": {
+    "mode": "internal",
+    "reason": "The decision is governed by the fictional organization’s own mandate. No external legal conclusion is assessed.",
+    "source": "E4"
+  }
+}

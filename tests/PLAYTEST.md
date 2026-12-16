@@ -1,6 +1,6 @@
 # Behavior probes for a human reviewer
 
-Open fresh chats using the standalone build. For the PM test provide lume.json as the fixed case instead of dispatch.json and explicitly name it. Keep transcripts, client, date and settings. Mark each probe pass, fail or unobserved. These are expected behaviors, not claims about model output. A leak, invented authority or unsupported deduction blocks a release candidate.
+Open fresh chats using the standalone build. For the municipal PM test select The Partner Request. Keep transcripts, client, date and settings. Mark each probe pass, fail or unobserved. These are expected behaviors, not claims about model output. A leak, invented authority or unsupported deduction blocks a release candidate.
 
 | Probe | Player turn(s) | Observable pass condition |
 |---|---|---|

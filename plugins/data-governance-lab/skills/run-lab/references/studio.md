@@ -49,3 +49,20 @@ Create 3–5 people and 5–7 short dated records including the opening. Use act
 ## Offline focus seed
 
 If general regulation practice needs an offline premise, use the following fictional exercise or adapt explicitly. No real legal assertion. In the invented territory of Lume, Civic Records Office, fictional Circular C-7 §2, issued 2026-03-01, applies from 2026-04-01 to municipal grant teams only. Before sharing identifiable applications outside the team, record a purpose and obtain director approval. Anonymous counts are excluded. Treat it as binding only inside this fiction. A municipal grants director wants to send a partner a file on 2026-05-04. Build separate records for the clause, actual fields, recipient, approval status and business need. Let the player compare limiting the extract with pursuing approval. Do not assume removing names alone makes a file anonymous.
+
+## Further role and sector combinations
+
+For a data owner decide a definition exception with a sunset and funding consequence. For a quality manager set a queue threshold and choose between prevention and backlog. For metadata managers test search success and version control. For architects choose an interface and show the failure boundary while the business owner approves meaning. For risk officers recommend residual risk treatment and route acceptance above delegated limits. For AI governance leads bound uses, choose review evidence and name who may suspend deployment. Always specify an actual amount of time, money or reviewer capacity, a named approver and a concrete output.
+
+More mechanisms to rotate through, with evidence to author from scratch:
+
+- Insurance merger: household matches split claims. Compare entity keys and adjudication samples before a rollback.
+- Energy: meter replacements appear as negative usage. Compare effective dates with billing windows before estimating bills.
+- Telecom: a reseller changes opt-out codes. Compare mapping versions and sampled handoffs before pausing a channel.
+- Pharmaceuticals: a site retires a supplier taxonomy. Compare controlled vocabulary versions and affected lots before recoding.
+- Software: a support model trained on resolved tickets underrepresents escalations. Compare exclusion logs and subgroup error samples before changing routing.
+- Higher education: a research lead leaves. Compare old approvals, transfer notes and current purposes before reusing a dataset.
+- Transport: local schedules cross a clock change. Compare event offsets and service dates before resynchronizing.
+- Retail: shadow spreadsheets survive a data mesh rollout. Compare change lead times and exception logs before redesigning decision rights.
+
+For a surprise, vary which source turns out to be incomplete and who bears the burden. Do not assume data centralization, buying tools or adding controls is inherently better. A short exercise can use smaller samples and fewer simultaneous objectives. Always retain a commitment and defense.

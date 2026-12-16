@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "title": "Last Dispatch",
   "id": "dispatch-1",
   "settings": {
     "date": "2026-10-15", "industry": "industrial spares", "region": "Lille, France",
@@ -12,7 +13,7 @@
     "stakes": "Miss today's truck and those workshops wait until tomorrow. A wrong kit can tie up a repair bay for another day.",
     "mandate": "Assign the one inspection slot by 15:20. Recommend a load list to Inès for the 16:00 departure.",
     "limit": "Only Inès signs release at 16:00 after your defense. Only platform lead Bas can change the export after departure.",
-    "resource": "One bench for up to eight held kits. No booking means no checks. Unchecked holds stay overnight.",
+    "resource": "One bench for up to eight held kits. Booking defers returns. No booking means no checks. Unchecked holds stay overnight.",
     "output": "Short shift handover to Inès with disposition, rationale and a repeat prevention check.",
     "initial": "D1"
   },
@@ -41,6 +42,7 @@
     }
   },
   "decision": {
+    "options":["book","decline"],
     "action":"Book one batch of distinct held tags, a deterministic selection rule or decline. For priority first fill spare places in rack order unless specified. For unspecified order use rack order. If a valid rule needs the manifest, apply it without exposing the rest of the manifest. Reject over-capacity batches before booking. Confirm unclear counts before committing. A request to see results alone does not book.",
     "default":"No booking by cutoff means zero inspected.",
     "effects":[
